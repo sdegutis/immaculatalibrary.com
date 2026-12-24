@@ -19,7 +19,7 @@ document.getElementById('root')!.append($(<>
 </>))
 
 function fixDate(ostensibleDate: Date) {
-  return new Date(ostensibleDate.getTime() + new Date().getTimezoneOffset() * 60000)
+  return new Date(ostensibleDate.getTime() - new Date().getTimezoneOffset() * 60000)
 }
 
 function FeastDay() {
@@ -38,7 +38,7 @@ function FeastDay() {
       let index = feastDayI + i + 1
       if (index >= calendar.length) index -= calendar.length
       const entry = calendar[index]
-      const date = fixDate(new Date(entry.moment.split('T')[0])).toLocaleDateString()
+      const date = entry.moment.split('T')[0]
       tooltip += `${date}\t${entry.name}\n`
     }
 
